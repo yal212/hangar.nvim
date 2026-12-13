@@ -43,6 +43,29 @@ if latest then
   )
 end
 
+-- 1a. lazy.nvim install pins in both docs match the newest release's major.minor
+if latest then
+  local expected = latest:match("^(%d+%.%d+)")
+  for _, name in ipairs({ "README.md", "doc/hangar.txt" }) do
+    local line_number = 0
+    local pin
+    for line in (read(name) .. "\n"):gmatch("(.-)\n") do
+      line_number = line_number + 1
+      local found = line:match('version%s*=%s*"%^([%d]+%.%d+)"')
+      if found then
+        pin = found
+        break
+      end
+    end
+    want(
+      pin == expected,
+      pin
+          and ("%s:%d install pin is ^%s; newest release requires ^%s"):format(name, line_number, pin, expected)
+        or ("%s: no lazy.nvim install pin matching version = \"^X.Y\" was found"):format(name)
+    )
+  end
+end
+
 local init_src = read("lua/hangar/init.lua")
 
 -- The option list is taken from SCHEMA, not from vim.tbl_keys(hangar.config):
