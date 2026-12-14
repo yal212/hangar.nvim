@@ -16,7 +16,19 @@ vim.opt.ruler = false
 vim.opt.showmode = false
 vim.opt.fillchars = { eob = " " }
 vim.opt.termguicolors = true
-vim.cmd.colorscheme("habamax")
+-- catppuccin ships with Neovim 0.12 (vim/colorschemes); 0.10 does not have it
+if not pcall(vim.cmd.colorscheme, "catppuccin") then
+  vim.cmd.colorscheme("habamax")
+end
+
+-- statusline: file on the left, live fleet counts and position on the right.
+-- hangar.status() is the plugin's own statusline component, cached per redraw.
+_G.HangarDemoFleet = function()
+  local counts = require("hangar").status()
+  return counts ~= "" and counts .. "  " or ""
+end
+vim.opt.laststatus = 2
+vim.opt.statusline = " %f %m %= %{v:lua.HangarDemoFleet()}%l:%c  %p%% "
 
 require("hangar").setup({
   adapters = { claude_code = { cmd = root .. "/assets/demo/fake-claude" } },

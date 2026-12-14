@@ -28,3 +28,5 @@ blank, line 2 the column header, line 3 the fleet's shared prompt line. Adjust
 them if the dashboard's header layout changes.
 
 Run `make demo` after any dashboard layout change — the tape's `4G` motions assume the current row order.
+
+The demo config swaps `habamax` for Neovim's bundled `catppuccin` when it exists (0.12+), and falls back to `habamax` on 0.10 — so a re-record on an older Neovim will look slightly different from `assets/demo.gif`.

@@ -13,10 +13,11 @@
 Output assets/demo.gif
 
 Set Shell "bash"
-Set FontSize 16
+Set FontSize 18
 Set Width 1240
-Set Height 700
-Set Padding 20
+Set Height 780
+Set Padding 0
+Set Margin 0
 Set Framerate 20
 Set TypingSpeed 35ms
 Set Theme "Catppuccin Mocha"
